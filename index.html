@@ -7,14 +7,20 @@
 <meta property="og:title" content="Runaway bun by morning whim">
 <meta property="og:description" content="Dodge, jump and slide your way to 10% off one drink.">
 <meta name="theme-color" content="#e9b3b6">
-<link rel="icon" type="image/png" href="/icon.png">
-<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" type="image/png" href="/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Runaway bun">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;600;700&family=Jersey+15&family=Pixelify+Sans:wght@500;700&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
+@font-face{font-family:"Pixelify Sans";font-weight:500 700;font-display:swap;src:url(/fonts/pixelify-sans.woff2) format("woff2")}
+@font-face{font-family:"Jersey 15";font-display:swap;src:url(/fonts/jersey-15.woff2) format("woff2")}
+@font-face{font-family:"Abril Fatface";font-display:swap;src:url(/fonts/abril-fatface.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(/fonts/figtree.woff2) format("woff2")}
 /* One fixed morning palette in both themes: brand colours */
-:root{color-scheme:light;--cocoa:#4e372c;--choc:#6e4730;--pink:#d99ba6;--matcha:#8a9a5b;--steel:#cbd0d3;--cream:#f6f1e7;--gold:#e5b94c;
+:root{color-scheme:light;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--cocoa:#4e372c;--choc:#6e4730;--pink:#d99ba6;--matcha:#8a9a5b;--steel:#cbd0d3;--cream:#f6f1e7;--gold:#e5b94c;
 --px:"Pixelify Sans","Courier New",monospace;--body:"Proxima Nova",Figtree,system-ui,sans-serif;--mark:"TAN Nimbus","Abril Fatface",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -38,14 +44,14 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:6px}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column}
 #title{justify-content:space-between;pointer-events:none}
 #title>*{pointer-events:auto}
-#head{text-align:center;padding:clamp(14px,3.5vh,40px) 16px 0}
+#head{text-align:center;padding:calc(clamp(14px,3.5vh,40px) + var(--st)) 16px 0}
 #head h1{font-size:clamp(44px,11vw,72px);font-weight:700;margin-top:6px;text-shadow:0 3px 0 var(--cream),0 -3px 0 var(--cream),3px 0 0 var(--cream),-3px 0 0 var(--cream)}
-#counter{background:var(--cocoa);color:var(--cream);border-top:8px solid var(--choc);padding:16px 16px 18px;text-align:center}
+#counter{background:var(--cocoa);color:var(--cream);border-top:8px solid var(--choc);padding:16px calc(16px + var(--sr)) calc(18px + var(--sb)) 16px;text-align:center}
 #counter .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px 0}
 #counter button{--edge:#2f2019}
 #counter button.go{flex:0 1 220px}
 #counter small{font-size:14px;display:block;line-height:1.5}
-@media(max-height:460px){#title{flex-direction:row;align-items:stretch}#head{flex:1;text-align:left;padding-left:24px}#counter{width:46%;border-top:0;border-left:8px solid var(--choc);display:grid;align-content:center}#head h1{font-size:44px}}
+@media(max-height:460px){#title{flex-direction:row;align-items:stretch}#head{flex:1;text-align:left;padding-left:calc(24px + var(--sl))}#counter{width:46%;border-top:0;border-left:8px solid var(--choc);display:grid;align-content:safe center;overflow-y:auto;padding-block:8px;padding-inline:12px}#head h1{font-size:44px}#counter .row{gap:10px;margin:8px 0}#counter button{font-size:17px;min-height:44px;padding:6px 12px}#counter button.go{font-size:22px;flex:1 1 90%}#counter small{font-size:13px}}
 </style>
 <main id="stage">
 <canvas id="cv" aria-label="Runaway bun game. Swipe or use arrow keys to move, jump and slide."></canvas>
@@ -54,14 +60,14 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:6px}
   <div id="head"><p class="mark">morning whim</p><h1>Runaway bun</h1></div>
   <div id="counter">
     <p>Finish six missions to earn <b>10% off one drink</b>.</p>
-    <div class="row"><button class="go" id="play">Play</button><button id="openCard">Stamp card</button><button class="snd" id="snd1">Sound on</button></div>
+    <div class="row"><button class="go" id="play">Play</button><button id="openCard">Stamp card</button><button class="snd" id="snd1">Sound on</button><button id="install" hidden>Install app</button></div>
     <small>Swipe to move, jump and slide, or use the arrow keys.</small>
     <small>Open Sundays, 8am to 11am. 38B Dunbar Walk, Singapore 459334</small>
   </div>
 </section>
 
 <style>
-#hud{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px;pointer-events:none}
+#hud{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:calc(12px + var(--st)) calc(12px + var(--sr)) 12px calc(12px + var(--sl));pointer-events:none}
 #hud .chip{background:var(--cream);box-shadow:0 -3px 0 var(--cocoa),0 3px 0 var(--cocoa),-3px 0 0 var(--cocoa),3px 0 0 var(--cocoa);padding:6px 10px;margin:3px;display:flex;align-items:center;gap:8px;min-height:42px;font-size:26px;font-weight:700}
 #hud canvas{image-rendering:pixelated;display:block}
 #hud button{pointer-events:auto;width:48px;min-height:48px;padding:0;display:grid;place-items:center}
@@ -69,7 +75,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:6px}
 #dist{font-size:40px;font-weight:700;text-align:center;padding-top:8px;text-shadow:0 2px 0 var(--cream),2px 0 0 var(--cream),-2px 0 0 var(--cream),0 -2px 0 var(--cream)}
 #hint,#toast,#count{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-family:var(--px);font-weight:700;pointer-events:none}
 #hint{top:24%;width:min(300px,86%);font-size:30px;line-height:1.1;background:var(--cocoa);color:var(--cream);padding:12px 16px}
-#toast{top:134px;width:min(340px,88%);font-size:23px;line-height:1.2;background:var(--gold);padding:10px 14px;box-shadow:0 -3px 0 var(--cocoa),0 3px 0 var(--cocoa),-3px 0 0 var(--cocoa),3px 0 0 var(--cocoa)}
+#toast{top:calc(134px + var(--st));width:min(340px,88%);font-size:23px;line-height:1.2;background:var(--gold);padding:10px 14px;box-shadow:0 -3px 0 var(--cocoa),0 3px 0 var(--cocoa),-3px 0 0 var(--cocoa),3px 0 0 var(--cocoa)}
 #count{top:30%;font-size:110px;line-height:1;text-shadow:0 5px 0 var(--cream),0 -5px 0 var(--cream),5px 0 0 var(--cream),-5px 0 0 var(--cream)}
 </style>
 <div id="hud" hidden>
@@ -83,7 +89,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:6px}
 <div id="count" hidden></div>
 
 <style>
-.modal{align-items:center;background:#4e372cb8;overflow-y:auto;padding:20px 16px;z-index:2}
+.modal{align-items:center;background:#4e372cb8;overflow-y:auto;padding:calc(20px + var(--st)) calc(16px + var(--sr)) calc(20px + var(--sb)) calc(16px + var(--sl));z-index:2}
 .panel{margin:auto;width:min(440px,100%);background:var(--cream);padding:22px 18px;text-align:center;box-shadow:0 -6px 0 var(--choc),0 6px 0 var(--choc),-6px 0 0 var(--choc),6px 0 0 var(--choc)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
 .acts .go{flex:1 1 100%}
@@ -122,6 +128,16 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:6px}
 #redeem span{position:relative}
 #ticket.used .top{background:var(--steel)}
 </style>
+<style>
+#steps{text-align:left;padding:0;margin:16px 0 0;list-style:none;display:grid;gap:10px}
+#steps li{background:#fff;padding:12px 14px}
+#appIcon{width:112px;height:112px;display:block;margin:0 auto 12px;image-rendering:pixelated}
+</style>
+<section id="ios" class="screen modal" hidden><div class="panel"><img id="appIcon" src="/icons/icon-192.png" alt=""><h2>Install Runaway bun</h2>
+  <ol id="steps"><li>Open your browser's <b>Share</b> menu.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Runaway bun from its new icon.</li></ol>
+  <p style="margin-top:14px">Install before you start collecting. Stamps earned in the browser don't move into the app.</p>
+  <div class="acts"><button class="go" id="iosBack">Got it</button></div></div></section>
+
 <section id="reward" class="screen modal" hidden><div class="panel" id="ticket"><div class="top"><p class="mark">morning whim</p><p class="num">10% off</p><p>one drink</p></div>
   <div class="bot"><p id="rewLine">Show this screen at the counter when you order.</p><p class="num" id="clock"></p>
   <p style="margin-top:10px">38B Dunbar Walk, Singapore 459334<br>Open Sundays, 8am to 11am</p>
@@ -378,7 +394,7 @@ function hero(){
 function hearts(){const g=$('hearts').getContext('2d');g.clearRect(0,0,39,11);for(let i=0;i<3;i++)PX.heart.forEach((s,j)=>[...s].forEach((k,x)=>{if(k==='.')return;g.fillStyle=i<G.hp?{1:'#cf6d78',2:'#fff',3:'#a34b59'}[k]:'#d8c9b2';g.fillRect(2+i*13+x,2+j,1,1)}));$('hearts').setAttribute('aria-label',G.hp+' hearts left')}
 
 /* ---------- Screens ---------- */
-const scr=['title','paused','over','card','reward'];
+const scr=['title','paused','over','card','ios','reward'];
 function show(id){for(const s of scr)$(s).hidden=s!==id;$('hud').hidden=!(st==='run'||st==='count'||st==='pause');if(id!=='')$(id).querySelector('button:not([hidden])')?.focus({preventScroll:true});else document.activeElement?.blur?.()}
 function start(){audio();G=fresh();G.np=4;props(G,90);parts=[];st='run';beat=0;$('toast').hidden=$('count').hidden=$('hint').hidden=true;$('cook').textContent=0;hearts();show('')}
 function pause(){if(st!=='run'&&st!=='count')return;st='pause';$('count').hidden=true;show('paused')}
@@ -431,6 +447,18 @@ addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();keep();ac?.suspend?.()}});
 addEventListener('blur',()=>pause());addEventListener('pagehide',keep);
+
+/* ---------- Install: a native prompt where the browser has one, steps on iPhone and iPad ---------- */
+const installed=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+let ask=null;
+const showInstall=()=>{$('install').hidden=installed()||!(ask||isIOS)};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;showInstall()});
+addEventListener('appinstalled',()=>{ask=null;$('install').hidden=true});
+on('install',async()=>{if(ask){const p=ask;ask=null;p.prompt();await p.userChoice;showInstall()}else if(isIOS)show('ios')});
+on('iosBack',()=>show('title'));showInstall();
+if(installed())navigator.storage?.persist?.().catch(()=>{}); // ask the browser not to clear saved stamps
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{}));
 
 /* ---------- Go ---------- */
 let last=0;
