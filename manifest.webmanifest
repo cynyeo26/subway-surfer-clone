@@ -1,0 +1,9 @@
+{
+  "name": "Runaway bun",
+  "short_name": "Runaway bun",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1c9c6",
+  "theme_color": "#e9b3b6",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }]
+}
